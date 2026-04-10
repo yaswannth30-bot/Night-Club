@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flame Le Club</title>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: white
+        }
+
+        /* NAV */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        nav h1 {
+            color: #ff4ecd;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* MOBILE */
+        @media(max-width: 768px) {
+
+            nav ul {
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 100%;
+                flex-direction: column;
+                background: black;
+                text-align: center;
+                display: none;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+                color: white;
+            }
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero video {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .fallback {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819') center/cover no-repeat;
+            z-index: -3;
+        }
+
+        .overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            color: #ff4ecd;
+            text-shadow: 0 0 20px #ff4ecd;
+        }
+
+        .hero p {
+            color: #ccc;
+            margin: 10px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            margin: 10px;
+            background: linear-gradient(45deg, #ff4ecd, #7a00ff);
+            color: white;
+            cursor: pointer;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #ff4ecd;
+            margin-bottom: 30px
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 15px #ff4ecd;
+        }
+
+        /* Gallery */
+        .gallery-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ff4ecd;
+        }
+
+        /* BOOKING */
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        input,
+        select {
+            width: 80%;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .progress {
+            height: 5px;
+            background: #222;
+            margin: 20px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 25%;
+            background: #ff4ecd;
+        }
+
+        /* CONTACT */
+        .map iframe {
+            width: 100%;
+            height: 300px;
+            border: 0
+        }
+
+        footer {
+            padding: 20px;
+            background: #111;
+            text-align: center;
+        }
+
+        @media(max-width: 768px) {
+
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .btn {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+
+            input,
+            select {
+                width: 95%;
+            }
+
+            section {
+                padding: 60px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h1>Flame Le Club</h1>
+
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+            <ul id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#booking">Booking</a></li>
+                <li><a href="#contact">Location</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <!-- Background Video -->
+        <video autoplay muted loop playsinline id="bgVideo">
+            <source src="https://assets.mixkit.co/videos/4344/4344-720.mp4" type="video/mp4">
+        </video>
+
+        <!-- Fallback Image -->
+        <div class="fallback"></div>
+
+        <div class="overlay"></div>
+
+        <div class="hero-content">
+            <h1>FLAME LE CLUB</h1>
+            <p>Where Chennai’s nightlife comes alive</p>
+            <button class="btn" onclick="scrollToBooking()">Book Now</button>
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2>About Us</h2>
+        <p>Flame Le Club is a premium nightlife destination inside Le Royal Méridien Chennai, offering world-class DJs,
+            signature cocktails, and an unforgettable party atmosphere.</p>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <h2>Services</h2>
+        <div class="grid">
+            <div class="card">🎧 Live DJs</div>
+            <div class="card">🍸 Premium Cocktails</div>
+            <div class="card">🪩 Dance Floor</div>
+            <div class="card">🎉 Private Events</div>
+            <div class="card">🥂 VIP Tables</div>
+            <div class="card">🎶 Themed Nights</div>
+        </div>
+    </section>
+    <!-- Gallery -->
+    <section id="gallery">
+        <h2>Gallery</h2>
+
+        <div class="grid">
+            <img src="https://images.pexels.com/photos/35055175/pexels-photo-35055175.jpeg" class="gallery-img">
+            <img src="https://images.pexels.com/photos/19923642/pexels-photo-19923642.jpeg" class="gallery-img">
+            <img src="https://images.pexels.com/photos/36927485/pexels-photo-36927485.jpeg" class="gallery-img">
+            <img src="https://images.pexels.com/photos/29005334/pexels-photo-29005334.jpeg" class="gallery-img">
+            <img src="https://images.pexels.com/photos/19563354/pexels-photo-19563354.jpeg" class="gallery-img">
+            <img src="https://images.pexels.com/photos/4485406/pexels-photo-4485406.jpeg" class="gallery-img">
+            <img src="https://images.pexels.com/photos/10613253/pexels-photo-10613253.jpeg" class="gallery-img">
+            <img src="https://images.pexels.com/photos/24871545/pexels-photo-24871545.jpeg" class="gallery-img">
+            <img src="https://images.pexels.com/photos/8634147/pexels-photo-8634147.jpeg" class="gallery-img">
+            <img src="https://images.pexels.com/photos/19923623/pexels-photo-19923623.jpeg" class="gallery-img">
+            <img src="https://images.pexels.com/photos/35925508/pexels-photo-35925508.jpeg" class="gallery-img">
+            <img src="https://images.pexels.com/photos/8252831/pexels-photo-8252831.jpeg" class="gallery-img">
+        </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section id="booking">
+        <h2>Book Your Night</h2>
+
+        <input placeholder="Name" id="name">
+        <input placeholder="Guests" id="guests">
+        <input type="date" id="date">
+
+        <br>
+        <button class="btn" onclick="submitForm()">Confirm Booking</button>
+
+        <p id="msg"></p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2>Location</h2>
+        <div class="map">
+            <iframe
+                src="https://maps.google.com/maps?q=Le%20Royal%20Meridien%20Chennai&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>© Flame Le Club</p>
+    </footer>
+
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("nav-links").classList.toggle("active");
+        }
+
+        function scrollToBooking() {
+            document.getElementById("booking").scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function callNow() {
+            window.location.href = "tel:+917550022133";
+        }
+
+        /* BOOKING */
+        function submitForm() {
+            let name = document.getElementById("name").value;
+            let guests = document.getElementById("guests").value;
+            let date = document.getElementById("date").value;
+            let msg = document.getElementById("msg");
+
+            if (name === "") {
+                msg.innerText = "⚠️ Please enter your name";
+                return;
+            }
+
+            if (guests === "") {
+                msg.innerText = "⚠️ Please enter number of guests";
+                return;
+            }
+
+            if (date === "") {
+                msg.innerText = "⚠️ Please select a date";
+                return;
+            }
+
+            msg.innerText = "✅ Booking request sent!";
+        }
+    </script>
+
+</body>
+
+</html>
